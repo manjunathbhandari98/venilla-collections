@@ -1,19 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale:1.0" />
-    <link rel="stylesheet" href="./style.css" />
-    <title>Quiz App</title>
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./style.css">
+  <title>Quiz App</title>
+</head>
   <body>
     <div id="main">
-      <div class="card flex-column">
-        <h1 style="color: rgb(255, 96, 39); font-weight: bolder">Quiz Time!</h1>
+
+      <!-- Start Screen -->
+
+      <div class="card flex-column screen active" id="start-screen">
+        <h1 style="color: rgb(161, 221, 255); font-weight: bolder">Quiz Time!</h1>
         <h4 style="color: gray">
           Test your fun question with these fun questions
         </h4>
-        <button class="button">Start Quiz</button>
+        <button class="start-button button">Start Quiz</button>
+      </div>
+
+
+      <!-- Question Screen -->
+
+      <div class="card screen" id="questions-screen">
+        <!-- Question header -->
+        <div class="header">
+          <h3 class="question">What's the capital of India</h1>
+            <div class="flex-between" style="margin-top: 10px;">
+              <p>Question <span class="current-question-index">1</span> of <span class="total-questions-length">5</span></p>
+              <p>Score: <span class="score">0</span></p>
+            </div>
+          
+        </div>
+
+        <!-- Question Options -->
+         <div class="options" id="options">
+          <button class="option1 option">Option 1</button>
+          <button class="option2 option">Option 1</button>
+          <button class="option3 option">Option 1</button>
+          <button class="option4 option">Option 1</button>
+         </div>
+
+         <!-- Progress bar -->
+          <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+          </div>
+      </div>
+
+      <!-- Result Screen -->
+       <div class="card flex-column screen" id="result-screen">
+        <h1 style="color: rgb(183, 227, 255); font-weight: bolder">Quiz Results</h1>
+        <div class="result-info">
+           <h4 style="color: gray">
+          You Scored <span>4</span> out of <span>5</span>
+        </h4>
+        <h2 class="result-message" style="color: rgb(164, 215, 255); font-weight: bolder">message</h2>
+        </div>
+       
+        <button class="restart-button button">Restart Quiz</button>
       </div>
     </div>
     <script src="./script.js"></script>
